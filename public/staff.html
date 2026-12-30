@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untitled Resort, staff</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Federo&display=swap">
+<style>
+:root { --wood:#3b1712; --wood-light:#6b2f22; --soft:#66574f; --line:#d5dad6; --shell:#f1f3f1; --tint:#f3e6e1; --warn:#7a4300; --warnbg:#fdf0dc; --bad:#a3261d; --display:Federo, Georgia, serif; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+body { margin:0; font:1.125rem/1.5 "Alegreya Sans", system-ui, sans-serif; color:var(--wood); background:#fff; height:100dvh; display:flex; flex-direction:column; }
+h1, h2, h3, p, dl, ul, ol { margin:0; padding:0; } ul, ol { list-style:none; }
+h2 { font:400 1.75rem/1.2 var(--display); } h3 { font-size:1.125rem; line-height:1.3; font-weight:700; }
+.soft { color:var(--soft); } .bad { color:var(--bad); } small { font-size:1rem; }
+
+header { display:flex; align-items:center; gap:.25rem 1.5rem; padding:.5rem 1.5rem; background:var(--wood); color:#fff; }
+h1 { font:400 1.6rem/1.2 var(--display); margin-right:auto; } h1 span { font:400 1.0625rem "Alegreya Sans", system-ui, sans-serif; margin-left:.6rem; opacity:.85; }
+header a { color:#fff; min-height:2.75rem; display:inline-flex; align-items:center; text-underline-offset:.25em; }
+.switch { display:flex; align-items:center; gap:.6rem; margin:0; min-height:2.75rem; color:#fff; cursor:pointer; } .switch input { width:1.25rem; height:1.25rem; margin:0; accent-color:#e9c9a0; }
+#error { background:#fbe6e4; color:var(--bad); padding:.6rem 1.5rem; }
+
+main { flex:1; min-height:0; display:grid; grid-template-columns:19rem minmax(0,1fr) 21rem; }
+main > * { overflow-y:auto; } #inbox { border-right:1px solid var(--line); display:flex; flex-direction:column; } #view { background:var(--shell); padding:1.5rem 2rem 3rem; } #side { border-left:1px solid var(--line); padding:1.5rem; }
+#view > * { max-width:42rem; }
+
+button { font:inherit; font-weight:700; min-height:2.75rem; padding:.45rem 1.1rem; border-radius:4px; border:2px solid var(--wood); background:transparent; color:var(--wood); cursor:pointer; }
+button:hover { background:var(--tint); } button.main { background:var(--wood); color:#fff; } button.main:hover { background:var(--wood-light); border-color:var(--wood-light); }
+button:disabled { opacity:.55; cursor:default; } button.plain { border-color:transparent; padding-inline:.5rem; font-weight:400; text-decoration:underline; text-underline-offset:.25em; }
+:focus-visible { outline:3px solid #c47a12; outline-offset:2px; } header :focus-visible { outline-color:#fff; }
+
+#inbox h3 { padding:1.25rem 1.25rem .4rem; }
+.item { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:.7rem 1.25rem; font-weight:400; } .item:focus-visible { outline-offset:-3px; }
+.item[aria-current=true] { background:var(--tint); box-shadow:inset 4px 0 var(--wood); }
+.item b, .item small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .item small { color:var(--soft); } .item small.todo { color:var(--warn); font-weight:700; }
+#reset { margin:auto .75rem .75rem; align-self:flex-start; color:var(--soft); }
+
+.back { display:none; }
+.log { margin:1.25rem 0; } .msg { width:fit-content; max-width:85%; padding:.65rem 1rem; border-radius:6px; margin-bottom:.75rem; white-space:pre-wrap; overflow-wrap:anywhere; background:#fff; border:1px solid var(--line); }
+.msg:is(.staff, .agent) { margin-left:auto; background:var(--wood); border-color:var(--wood); color:#fff; }
+.sent { text-align:right; color:var(--soft); margin:-.4rem 0 1rem; }
+.card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:1.25rem; margin:1rem 0; } .card.q { background:var(--warnbg); border-color:#e2bd84; }
+.card > p, .card > dl { margin:.35rem 0 1rem; overflow-wrap:anywhere; }
+label { display:block; color:var(--soft); margin:.75rem 0 .3rem; }
+textarea, input { width:100%; font:inherit; color:inherit; padding:.6rem .8rem; border:1px solid #8a8580; border-radius:6px; background:#fff; margin-bottom:1rem; } textarea { resize:vertical; field-sizing:content; min-height:4.5rem; }
+.row { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+dl { display:grid; grid-template-columns:auto 1fr; gap:.2rem 1.25rem; } dt { color:var(--soft); } dd { margin:0; overflow-wrap:anywhere; }
+.price { grid-template-columns:1fr auto; max-width:20rem; font-variant-numeric:tabular-nums; } .price dd { text-align:right; } .price .total { font-weight:700; color:var(--wood); border-top:1px solid var(--line); padding-top:.25rem; margin-top:.15rem; }
+
+#side h2 { font-size:1.4rem; margin-bottom:.75rem; } #side dl { margin-bottom:2rem; }
+.held { background:var(--tint); border-radius:6px; padding:.7rem .9rem; margin-bottom:1.25rem; }
+.steps li { padding:0 0 1rem 1.25rem; position:relative; } .steps li::before { content:""; position:absolute; left:0; top:.5rem; width:.5rem; height:.5rem; border-radius:50%; background:var(--wood); } .steps li.failed::before { background:var(--bad); }
+.steps b { font-weight:700; display:block; line-height:1.35; } .steps small { color:var(--soft); display:block; overflow-wrap:anywhere; }
+details { margin-top:1rem; } summary { cursor:pointer; min-height:2.75rem; display:list-item; padding-top:.6rem; } pre { font-size:.875rem; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--shell); padding:.75rem; border-radius:6px; }
+
+@media (max-width:1100px) { main { grid-template-columns:17rem minmax(0,1fr); grid-template-rows:auto auto; overflow-y:auto; } main > * { overflow:visible; } #inbox { grid-row:1 / 3; } #side { border-left:0; border-top:1px solid var(--line); } }
+/* On phones, show the list first and one conversation at a time */
+@media (max-width:700px) {
+  header { flex-wrap:wrap; padding:.5rem 1rem; } h1 { width:100%; }
+  main { display:block; } #inbox { border-right:0; } #view { padding:1rem 1rem 2rem; } #side { padding:1.25rem 1rem; }
+  main:not(.open) :is(#view, #side), main.open #inbox { display:none; } .back { display:inline-block; margin-bottom:.5rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Untitled Resort <span>Staff demo</span></h1>
+  <label class="switch"><input type="checkbox" id="auto" role="switch"> Send simple replies automatically</label>
+  <a href="/" target="_blank">Open website</a>
+  <a href="/leads.csv" download="guests.csv">Download guest list</a>
+</header>
+<p id="error" role="alert" hidden></p>
+<main>
+  <nav id="inbox" aria-label="Messages and ads"></nav>
+  <section id="view" aria-label="Conversation"></section>
+  <section id="side" aria-label="Guest details and agent activity"></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+// Text is always added as text, never as HTML, because guests and the agent write it.
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat(Infinity).filter((k) => k != null)); return n; };
+const peso = (n) => "₱" + n.toLocaleString("en-US");
+const fmt = new Intl.DateTimeFormat("en-GB", { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" });
+const range = (a, b) => fmt.formatRange(new Date(a), new Date(b));
+const STAGE = { new:"New", needs_info:"Needs more details", ready_to_book:"Ready to book", booking:"Booking", no_match:"Nothing suitable" };
+let state, last = "", current = "T1", edits = {};
+
+const fail = (m) => { $("#error").textContent = m; $("#error").hidden = !m; };
+const OFF = "The app isn't running. Start it again with npm start.";
+async function post(url, body = {}) {
+  fail("");
+  try {
+    const r = await fetch(url, { method:"POST", headers:{ "content-type":"application/json" }, body:JSON.stringify(body) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    await load(true);
+    return d;
+  } catch (e) { fail(e instanceof TypeError ? OFF : e.message); }
+}
+async function load(force) {
+  let text;
+  try { text = await (await fetch("/api/state")).text(); } catch { return fail(OFF); }
+  if ($("#error").textContent === OFF) fail("");
+  if (!force && (text === last || document.activeElement.matches("textarea, input:not([type=checkbox])"))) return;
+  last = text; state = JSON.parse(text); draw();
+}
+const go = (id) => { current = id; $("main").classList.add("open"); draw(); scrollTo(0, 0); $("#view").scrollTop = 0; };
+const pending = (id) => state.proposals.filter((p) => p.status === "pending" && (id === "ads" ? !p.threadId : p.threadId === id));
+const runOf = (id) => state.runs.find((r) => r.key === id);
+const busy = (id) => runOf(id)?.status === "running";
+const roomName = (id) => state.rooms.find((r) => r.id === id)?.name;
+
+function status(id) {
+  const kinds = pending(id).map((p) => p.kind), t = state.threads.find((x) => x.id === id);
+  if (busy(id)) return ["Agent is working", true];
+  if (kinds.includes("question")) return ["Has a question for you", true];
+  if (kinds.includes("hold")) return ["Booking ready to check", true];
+  if (kinds.length) return [id === "ads" ? "Renewal ready to check" : "Reply ready to check", true];
+  if (runOf(id)?.status === "failed") return ["Agent had a problem", true];
+  return t?.messages.at(-1).by === "guest" ? ["New message", true] : [t?.messages.at(-1).by === "agent" ? "Agent replied" : "You replied", false];
+}
+
+function priceTable(id, text) {
+  const s = runOf(id)?.steps.findLast((x) => x.tool === "get_quote" && !x.failed);
+  const q = s && JSON.parse(s.result);
+  if (!q || !text.includes(q.total.toLocaleString("en-US"))) return null;
+  return el("dl", { className:"price", ariaLabel:"How the total was worked out" }, q.lines.map((l) => [el("dt", { textContent:l.item === "Room" ? `Room, ${q.nights} ${q.nights === 1 ? "night" : "nights"}` : l.item }), el("dd", { textContent:peso(l.amount) })]), el("dt", { className:"total", textContent:"Total" }), el("dd", { className:"total", textContent:peso(q.total) }));
+}
+
+function card(p) {
+  const e = (edits[p.id] ??= {}), off = busy(p.threadId ?? "ads");
+  const decide = async (action) => { if (await post("/api/decide", { id:p.id, action, edits:e })) delete edits[p.id]; };
+  const button = (textContent, action, className = "") => el("button", { id:p.id + action, className, textContent, disabled:off, onclick:() => decide(action) });
+  const field = (k, label, tag = "textarea") => { const id = p.id + k; return [el("label", { htmlFor:id, textContent:label }), el(tag, { id, value:e[k] ?? p[k] ?? "", oninput:(ev) => (e[k] = ev.target.value) })]; };
+  if (p.kind === "question") return el("div", { className:"card q" }, el("h3", { textContent:"The agent has a question" }), el("p", { textContent:p.text }),
+    p.threadId ? [field("answer", "Your answer"), el("div", { className:"row" }, el("button", { id:p.id + "answer-send", className:"main", textContent:"Answer and update reply", disabled:off, onclick:() => e.answer?.trim() ? decide("approve") : $("#" + p.id + "answer").focus() }), button("Dismiss", "reject", "plain"))] : button("Dismiss", "reject"));
+  if (p.kind === "ad") { const ad = state.ads.find((a) => a.id === p.adId); return el("div", { className:"card" }, el("h3", { textContent:`Renew the ${roomName(ad.room_id)} ad for 30 days` }), field("title", "Title", "input"), field("text", "Ad text"), el("div", { className:"row" }, button("Renew ad", "approve", "main"), button("Don't renew", "reject", "plain"))); }
+  const h = p.hold;
+  return el("div", { className:"card" }, el("h3", { textContent:h ? `Hold the ${roomName(h.room_id)}${h.rooms > 1 ? ` (${h.rooms} rooms)` : ""}, ${range(h.check_in, h.check_out)}` : "Suggested reply" }), h ? el("p", { className:"soft", textContent:`For ${h.guests} ${h.guests === 1 ? "guest" : "guests"}. The room is held when you send this.` }) : null,
+    field("text", "Change anything you like before sending"), priceTable(p.threadId, p.text), el("div", { className:"row" }, button(h ? "Hold room and send" : "Send reply", "approve", "main"), button("Discard", "reject", "plain")));
+}
+
+// Says what a step did, in plain words
+function step(s) {
+  const i = s.input ?? {}, r = s.failed ? null : s.result, dates = i.check_in && i.check_out && !s.failed ? range(i.check_in, i.check_out) : "";
+  const [title, note] = ({
+    check_rooms:() => ["Checked which rooms are free", r && `${dates}: ${JSON.parse(r).map((x) => `${x.name} ${x.free}`).join(", ")}`],
+    get_quote:() => ["Added up the price", r && `${peso(JSON.parse(r).total)} in total`],
+    save_lead:() => ["Saved the guest's details"], propose_reply:() => ["Wrote a reply"], propose_hold:() => ["Prepared a booking", dates],
+    list_ads:() => ["Read the room ads"], propose_ad_renewal:() => ["Rewrote an ad to renew"], ask_staff:() => ["Asked you a question"],
+  }[s.tool] ?? (() => [s.tool]))();
+  return el("li", { className:s.failed ? "failed" : "" }, el("b", { textContent:s.failed ? `${title}, but the safety check stopped it` : title }), s.failed || note ? el("small", { textContent:s.failed ? s.result : note }) : null);
+}
+
+function draw() {
+  if (current !== "ads" && !state.threads.some((t) => t.id === current)) current = state.threads[0].id;
+  const focused = document.activeElement?.id;
+  $("#auto").checked = state.auto;
+  const item = (id, name, line) => { const [text, todo] = status(id); return el("button", { id:"open-" + id, className:"item", onclick:() => go(id), ariaCurrent:String(current === id) }, el("b", { textContent:name }), line && el("small", { textContent:line }), id !== "ads" || todo ? el("small", { className:todo ? "todo" : "", textContent:text }) : null); };
+  const list = (todo) => state.threads.filter((t) => status(t.id)[1] === todo).map((t) => item(t.id, t.from, t.messages.at(-1).text));
+  const todo = list(true), done = list(false);
+  const soon = state.ads.filter((a) => (new Date(a.expires_on) - Date.now()) / 864e5 < 3).length;
+  $("#inbox").replaceChildren(el("h3", { textContent:`Needs you (${todo.length})` }), ...(todo.length ? todo : [el("p", { className:"soft", style:"padding:0 1.25rem .75rem", textContent:"You're all caught up." })]), ...(done.length ? [el("h3", { textContent:"Replied" }), ...done] : []),
+    el("h3", { textContent:"Room ads" }), item("ads", `${state.ads.length} live ads`, soon ? `${soon} ${soon === 1 ? "expires" : "expire"} soon` : "None expire soon"),
+    el("button", { id:"reset", className:"plain", textContent:"Reset demo", onclick:() => { if (confirm("Reset the demo? This clears all guests, replies and activity.")) { edits = {}; current = "T1"; post("/api/reset"); } } }));
+
+  const v = $("#view"), run = runOf(current), working = busy(current), back = el("button", { id:"back", className:"plain back", textContent:"Back to messages", onclick:() => { $("main").classList.remove("open"); $("#open-" + current)?.focus(); } });
+  if (current === "ads") {
+    v.replaceChildren(back, el("h2", { textContent:"Room ads" }), el("p", { className:"soft", style:"margin:.35rem 0 1rem", textContent:"The agent looks for ads that expire within 3 days and suggests a better version." }), el("button", { id:"check", className:pending("ads").length ? "" : "main", disabled:working, textContent:working ? "Checking the ads…" : "Check the ads", onclick:() => post("/api/ads") }),
+      ...pending("ads").map(card), ...state.ads.map((a) => el("div", { className:"card" }, el("h3", { textContent:a.title }), el("p", { textContent:a.text }), el("small", { className:"soft", textContent:`${roomName(a.room_id)}. Expires ${fmt.format(new Date(a.expires_on))}.` }))));
+  } else {
+    const t = state.threads.find((x) => x.id === current), waiting = pending(t.id), order = [...waiting].sort((a, b) => (b.kind === "question") - (a.kind === "question"));
+    v.replaceChildren(back, el("h2", { textContent:t.from }), el("div", { className:"log" }, t.messages.map((m) => [el("div", { className:"msg " + m.by, textContent:m.text }), m.by === "agent" ? el("small", { className:"sent", style:"display:block", textContent:"Sent automatically by the agent" }) : null])), ...(working ? [el("p", { role:"status", textContent:"The agent is reading this and writing a reply. It usually takes 10 to 25 seconds." })] : order.map(card)),
+      ...(t.messages.at(-1).by === "guest" && !working ? [el("button", { id:"run", className:waiting.length ? "plain" : "main", textContent:waiting.length ? "Write a different reply" : "Write a reply", onclick:() => post("/api/run", { threadId:t.id }) })] : []));
+  }
+
+  const lead = state.leads.find((l) => l.thread_id === current), held = state.bookings.find((b) => b.threadId === current), out = [];
+  if (held) out.push(el("div", { className:"held" }, el("b", { textContent:`${roomName(held.room_id)} is held` }), el("div", { textContent:range(held.from, held.to) })));
+  if (lead) {
+    const stay = lead.check_in && lead.check_out ? range(lead.check_in, lead.check_out) : lead.check_in;
+    const rows = [["Name", lead.name], ["Dates", stay], ["Guests", lead.guests], ["Room", roomName(lead.room_id)], ["Asked for", lead.needs], ["Stage", STAGE[lead.status]]];
+    out.push(el("h2", { textContent:"Guest" }), el("dl", {}, rows.map(([k, x]) => [el("dt", { textContent:k }), el("dd", { className:x ? "" : "soft", textContent:x || "Not given yet" })])));
+  }
+  out.push(el("h2", { textContent:"What the agent did" }));
+  if (!run) out.push(el("p", { className:"soft", textContent:current === "ads" ? "Nothing yet. Press Check the ads to start." : "Nothing yet. Press Write a reply to start." }));
+  else {
+    out.push(el("ol", { className:"steps" }, run.steps.map(step)));
+    if (working) out.push(el("p", { className:"soft", textContent:"Working on the next step…" }));
+    if (run.error) out.push(el("p", { className:"bad", textContent:run.error }));
+    if (run.summary) out.push(el("p", { textContent:run.summary }));
+    if (run.usage) out.push(el("details", {}, el("summary", { textContent:"Technical details" }), el("pre", { textContent:run.steps.map((s) => `${s.tool}(${JSON.stringify(s.input)})\n→ ${s.result}`).join("\n\n") + `\n\n${(run.usage.input + run.usage.output).toLocaleString()} tokens` })));
+  }
+  $("#side").replaceChildren(...out);
+  if (focused) document.getElementById(focused)?.focus({ preventScroll:true });
+}
+$("#auto").onchange = (ev) => post("/api/auto", { on:ev.target.checked });
+load(true); setInterval(load, 1000);
+</script>
+</body>
+</html>

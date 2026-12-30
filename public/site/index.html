@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beach resort website</title>
+<meta name="description" content="A nine-room beach resort with thatched huts, boat days and dinner from the grill.">
+<meta name="theme-color" content="#e4e8e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Federo&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="credit.css">
+</head>
+<body>
+<a class="skip" href="#rooms">Skip to rooms</a>
+
+<p class="credit"><span>Demo by Kert-Ace Ombion. Made-up resort and guests.</span></p>
+<header class="beam">
+  <a class="name" href="#top">Untitled Resort</a>
+  <button class="toggle" type="button" popovertarget="nav">Menu</button>
+  <nav id="nav" popover aria-label="Main" onclick="this.matches(':popover-open') && this.hidePopover()">
+    <a href="#rooms">Rooms</a>
+    <a href="#sea">The sea</a>
+    <a href="#table">Dinner</a>
+    <a href="#way">Getting here</a>
+  </nav>
+  <a class="button" href="#ask">Ask about dates</a>
+</header>
+
+<main id="top">
+  <section class="stage" aria-labelledby="headline">
+    <div class="window">
+      <picture>
+        <source media="(max-width: 700px)" srcset="images/view-tall.webp">
+        <img class="view" src="images/view-wide.webp" width="1920" height="1300" fetchpriority="high" alt="Thatched huts with yellow curtains under tall palms on a white beach">
+      </picture>
+      <div class="panel left"></div>
+      <div class="panel right"></div>
+      <p class="caption"><a href="#rooms">See the rooms</a></p>
+      <div class="sill">
+        <h1 id="headline"><span>Slide the window open.</span> <span>There’s the beach.</span></h1>
+        <div>
+          <p>Nine rooms, a short walk from the water.</p>
+          <a class="button" href="#ask">Ask about dates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rooms" id="rooms">
+    <h2>Pick your view, then your bed</h2>
+    <article class="wide">
+      <picture>
+        <source media="(max-width: 700px)" srcset="images/hut-small.webp">
+        <img src="images/hut.webp" width="1600" height="800" loading="lazy" alt="Row of raised thatched huts with yellow curtains, a few steps from the water">
+      </picture>
+      <div>
+        <h3>Beach hut</h3>
+        <p>Right on the sand, with a hammock underneath.</p>
+      </div>
+      <dl>
+        <div><dt>Sleeps</dt><dd>2</dd></div>
+        <div><dt>A night</dt><dd>₱4,800</dd></div>
+      </dl>
+    </article>
+    <article>
+      <img src="images/hill.webp" width="1000" height="750" loading="lazy" alt="Open bamboo veranda with a netted bed and wooden table, looking out to green hills">
+      <h3>Hill hut</h3>
+      <p>Above the trees, with open bamboo sides.</p>
+      <dl>
+        <div><dt>Sleeps</dt><dd>2</dd></div>
+        <div><dt>A night</dt><dd>₱3,600</dd></div>
+      </dl>
+    </article>
+    <article>
+      <img src="images/garden.webp" width="1000" height="750" loading="lazy" alt="Bright room with a white canopy bed, green cushions and long yellow curtains">
+      <h3>Garden room</h3>
+      <p>Air-conditioned, with space for children.</p>
+      <dl>
+        <div><dt>Sleeps</dt><dd>4</dd></div>
+        <div><dt>A night</dt><dd>₱5,900</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="sea" id="sea">
+    <picture>
+      <source media="(max-width: 700px)" srcset="images/sea-tall.webp">
+      <img src="images/sea-wide.webp" width="1920" height="1200" loading="lazy" alt="Two outrigger boats floating where dark blue water meets a turquoise shallow, seen from above">
+    </picture>
+    <div>
+      <h2>A day on the boat</h2>
+      <ol>
+        <li><time>8:30</time> The boat leaves</li>
+        <li><time>12:30</time> Lunch on a sandbar</li>
+        <li><time>16:00</time> Back at the resort</li>
+      </ol>
+      <p>₱1,800 a person, lunch and masks included.</p>
+    </div>
+  </section>
+
+  <section class="table" id="table">
+    <img src="images/food.webp" width="1200" height="1200" loading="lazy" alt="Fried fish, rice, grilled skewers, okra, tomatoes and salted egg on a banana leaf">
+    <div>
+      <h2>Dinner from the grill</h2>
+      <p>Fresh fish and rice at one long table, every night at seven. ₱650 each.</p>
+    </div>
+  </section>
+
+  <section class="way" id="way">
+    <h2>Getting here</h2>
+    <ol>
+      <li><h3>Fly to [Town]</h3><p>Send us your flight details.</p></li>
+      <li><h3>Take our van</h3><p>We meet you at arrivals. ₱900 a seat.</p></li>
+      <li><h3>Walk the last bit</h3><p>We carry your bags to the beach.</p></li>
+    </ol>
+  </section>
+
+  <section class="ask" id="ask">
+    <h2>Ask about your dates</h2>
+    <form>
+      <label>Check in <input type="date" name="from" required></label>
+      <label>Check out <input type="date" name="to" required></label>
+      <label>Guests <input type="number" name="guests" min="1" max="18" value="2" required></label>
+      <label>Room
+        <select name="room">
+          <option>Beach hut</option>
+          <option>Hill hut</option>
+          <option>Garden room</option>
+          <option value="">Not sure yet</option>
+        </select>
+      </label>
+      <label>Your name <input name="who" maxlength="80" autocomplete="name" required></label>
+      <label class="message">Anything else? <textarea name="more" rows="3" maxlength="1500" placeholder="Boat trip, dinner, airport van"></textarea></label>
+      <button class="button">Send your question</button>
+      <p class="status" role="status"></p>
+    </form>
+    <div class="chat" hidden>
+      <div class="log" role="log" aria-label="Your conversation"></div>
+      <p class="wait">Our AI assistant answers simple questions in under a minute. Our staff handle bookings and special requests.</p>
+      <form class="again">
+        <label class="message">Write back <textarea name="text" rows="2" maxlength="2000" required></textarea></label>
+        <button class="button">Send</button>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="name">Untitled Resort</p>
+  <p>Concept website by Kert-Ace Ombion. All details are samples. Photos from Unsplash.</p>
+</footer>
+
+<script>
+  // One value, --p (0 to 1), drives the whole window: panels, sill, view and caption.
+  const beam = document.querySelector('.beam');
+  const stage = document.querySelector('.stage');
+  const frame = stage.querySelector('.window');
+  const sill = stage.querySelector('.sill');
+  const caption = stage.querySelector('.caption');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function walk() {
+    const { top, height } = stage.getBoundingClientRect();
+    const p = still.matches ? 0 : Math.min(1, Math.max(0, (beam.offsetHeight - top) / (height - frame.offsetHeight)));
+    stage.style.setProperty('--p', p);
+    // Keep the keyboard out of links that have slid out of view.
+    sill.querySelector('.button').inert = p > .5;
+    caption.inert = !still.matches && p < .7;
+  }
+  addEventListener('scroll', walk, { passive: true });
+  function measure() {
+    stage.style.setProperty('--sill', sill.offsetHeight + 'px');
+    walk();
+  }
+  addEventListener('resize', measure);
+  document.fonts.ready.then(measure);
+  measure();
+
+  const form = document.querySelector('form');
+  const { from, to, guests, room, who, more } = form.elements;
+  const status = form.querySelector('.status');
+  const iso = date => date.toLocaleDateString('en-CA');
+  const day = value => new Date(value + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  function limit() {
+    from.min = iso(new Date());
+    const next = new Date((from.value || from.min) + 'T00:00');
+    next.setDate(next.getDate() + 1);
+    to.min = iso(next);
+    status.textContent = '';
+  }
+  form.addEventListener('input', limit);
+
+  // The conversation. The agent answers on the server, and staff approve each reply before it appears here.
+  const chat = document.querySelector('.chat');
+  const log = chat.querySelector('.log');
+  const again = chat.querySelector('.again');
+  let id = sessionStorage.getItem('chat'), shown = 0;
+  async function refresh() {
+    if (!id) return;
+    const reply = await fetch('/api/guest?id=' + encodeURIComponent(id)).catch(() => null);
+    if (!reply) return;
+    if (!reply.ok) { sessionStorage.removeItem('chat'); id = null; shown = 0; log.replaceChildren(); chat.hidden = true; form.hidden = false; return; }
+    const { messages } = await reply.json();
+    for (const m of messages.slice(shown)) log.append(Object.assign(document.createElement('p'), { className: m.by, textContent: m.text }));
+    shown = messages.length;
+    chat.hidden = false; form.hidden = true;
+    chat.querySelector('.wait').hidden = messages.at(-1).by !== 'guest';
+  }
+  async function send(source, body) {
+    const button = source.querySelector('button'), note = source.querySelector('.status');
+    button.disabled = true; note.textContent = '';
+    try {
+      const reply = await fetch('/api/guest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await reply.json();
+      if (!reply.ok) throw new Error(data.error);
+      sessionStorage.setItem('chat', id = data.id);
+      source.reset(); await refresh();
+    } catch (error) { note.textContent = error instanceof TypeError ? 'We couldn’t send that. Check your connection and try again.' : error.message; }
+    button.disabled = false;
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const people = guests.value === '1' ? '1 guest' : `${guests.value} guests`;
+    send(form, { name: who.value, text: `Hi! Is ${room.value ? 'the ' + room.value.toLowerCase() : 'a room'} free for ${people} from ${day(from.value)} to ${day(to.value)}? ${more.value}`.trim() });
+  });
+  again.addEventListener('submit', event => { event.preventDefault(); send(again, { id, text: again.elements.text.value }); });
+  refresh(); setInterval(refresh, 2000);
+  limit();
+</script>
+</body>
+</html>

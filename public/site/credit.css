@@ -1,0 +1,11 @@
+/* Credit bar shown on top of every demo. It lives here so the demos' own style.css stays an exact copy.
+   --bar is the header height the demos size everything from, so the credit bar's height is added to it. */
+:root { --credit: 2.25rem; --bar: calc(4.25rem + var(--credit)); }
+.credit {
+  position: fixed; z-index: 11; inset: 0 0 auto; height: var(--credit); max-width: none; margin: 0; padding: 0 var(--edge);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: #171717; color: #fff; font: 500 .875rem/1 system-ui, sans-serif; white-space: nowrap;
+}
+.credit a { display: inline-flex; align-items: center; height: 100%; text-underline-offset: .25em; }
+.credit a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.credit + header { padding-top: var(--credit); }
